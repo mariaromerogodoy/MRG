@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maria Romero Godoy Portfolio</title>
+    <meta
+      name="description"
+      content="Maria Romero Godoy is a UI UX, brand, graphic and experimental designer based in New York City."
+    />
+    <link
+      rel="preload"
+      href="fonts/IBMPlexSans.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="icon" type="image/png" href="assets/faviconlogo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
+
+    <header class="nav" id="nav">
+      <a class="nav-brand" href="#top" data-home><img class="nav-icon" src="assets/faviconlogo.png" alt="" />Maria Romero Godoy</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#work" data-anchor>Work</a>
+        <a href="#archive">Archive</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="btn btn-black nav-mail" href="mailto:Marg4rg@gmail.com">
+        <span class="mail-short">Email me</span
+        ><span class="mail-full">Marg4rg@gmail.com</span>
+      </a>
+    </header>
+
+    <main id="home">
+      <section class="hero" id="top">
+        <h1 class="t-l hero-title" id="heroTitle">Maria Romero Godoy</h1>
+        <div class="hero-side">
+          <div class="chips" aria-label="Mediums">
+            <span class="chip">UI/UX</span
+            ><span class="chip">Graphic Design</span
+            ><span class="chip">Branding</span
+            ><span class="chip">Experimental Design</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="work" id="work">
+        <div class="section-head">
+          <h2 class="t-l">Selected work</h2>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+
+    <main class="page" id="page-archive" hidden>
+      <section class="prints-section">
+        <div class="section-head">
+          <h2 class="t-l">RomGod Archive</h2>
+        </div>
+        <div class="prints" id="printsGrid"></div>
+      </section>
+    </main>
+
+    <main class="page" id="page-about" hidden>
+      <section class="about">
+        <div class="about-photo">
+          <img
+            src="assets/maria.webp"
+            alt="Portrait of Maria Romero Godoy crouching in a studio and smiling"
+            loading="lazy"
+          />
+        </div>
+        <div class="about-body">
+          <h2 class="t-l">About</h2>
+          <p>
+            I’m a Senior in Communication Design student at Parsons School of
+            Design, I was raised in Mexico City and the city of San Francisco and
+            currently live in New York City. My work consists of Graphic Design,
+            Product Design, UI/UX, Creative Coding and Printmaking. I see design
+            as a language of connection a way to communicate ideas across
+            audiences and contexts. I’m also a Positive and energetic designer
+            ready to begin and expand your ideas into life and bring a positive
+            joyful energy into the work!
+          </p>
+          <p>
+            When I’m not designing, I’m usually dancing salsa, listening to music
+            or watching movies. I also love printmaking! I specialize in screen
+            printing, but I enjoy experimenting with different printmaking
+            techniques.
+          </p>
+          <div class="facts" id="facts"></div>
+        </div>
+      </section>
+    </main>
+
+    <main id="case" hidden></main>
+
+    <footer class="contact" id="contact">
+      <div class="contact-info">
+        <a href="mailto:Marg4rg@gmail.com">Marg4rg@gmail.com</a>
+        <a href="assets/Maria-Romero-Godoy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <ul class="contact-social" aria-label="Social links">
+        <li><a class="chip" href="https://www.linkedin.com/in/mariaromgod" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="chip" href="https://www.instagram.com/romgod.designs/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="chip" href="https://open.spotify.com/user/4rlfytwvic0ai12sfbmx7o3oh?si=6b652dae7d2a42d0" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a class="chip" href="https://github.com/mariaromerogodoy" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </footer>
+
+    <div class="curtain" id="curtain" aria-hidden="true"></div>
+    <dialog class="archive-pop" id="archivePop" aria-labelledby="archivePopTitle">
+      <!-- a plain window: grey title bar with three dots (the first one closes it) -->
+      <div class="archive-pop-head">
+        <div class="win-dots">
+          <button class="win-dot win-close" id="archivePopClose" type="button" aria-label="Close"></button>
+          <span class="win-dot" aria-hidden="true"></span>
+          <span class="win-dot" aria-hidden="true"></span>
+        </div>
+        <h3 id="archivePopTitle"></h3>
+        <span class="win-dots" aria-hidden="true"></span>
+      </div>
+      <div class="archive-pop-body" id="archivePopBody"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wired Article Illustration | Creative coding, a case study by Maria Romero Godoy</title>
+    <meta
+      name="description"
+      content="A coded illustration made as a mock WIRED cover, built with JavaScript, HTML and CSS. Creative coding and illustration by Maria Romero Godoy."
+    />
+    <link rel="icon" type="image/png" href="../assets/faviconlogo.png" />
+    <link rel="preload" href="../fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="css/portfolio.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <!-- ============ NAV (same as the portfolio) ============ -->
+    <header class="pf-nav">
+      <a class="pf-brand" href="../index.html"><img class="pf-icon" src="../assets/faviconlogo.png" alt="" />Maria Romero Godoy</a>
+      <nav class="pf-links" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+      <a class="pf-btn pf-mail" href="mailto:Marg4rg@gmail.com"><span class="mail-short">Email me</span><span class="mail-full">Marg4rg@gmail.com</span></a>
+    </header>
+
+    <!--
+      Image-led: the work does the talking, each short text sits under what it describes.
+      Three type sizes only:  L = title,  M = text,  S = nav, footer and buttons.
+    -->
+    <main class="wrap">
+      <section class="top">
+        <h1 class="L fade">Wired Article Illustration</h1>
+        <p class="M right fade" style="--d: 120ms">
+          A digital, coded illustration made as a mock cover for the WIRED article
+          “Human Design Is Blowing Up. Following It Might Make You Leave Your
+          Spouse.”
+        </p>
+      </section>
+
+      <figure class="media black fade">
+        <video autoplay muted loop playsinline preload="metadata" aria-label="The coded illustration: figures made of colored points">
+          <source src="../assets/WiredIllustrationThumbnail.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <section class="note fade">
+        <p class="M">
+          Built with JavaScript, HTML and CSS, the piece explores the idea that
+          humans are inherently different.
+        </p>
+      </section>
+
+      <!-- process: the figures -->
+      <div class="row narrow block" style="--cols: 0.7509fr 0.7358fr">
+        <figure class="media black fade"><video autoplay muted loop playsinline preload="metadata" poster="../assets/w-figures.jpg" aria-label="Two figures drawn in colored points"><source src="../assets/w-figures.mp4" type="video/mp4" /></video></figure>
+        <figure class="media black fade" style="--d: 100ms"><video autoplay muted loop playsinline preload="metadata" poster="../assets/w-user.jpg" aria-label="The figures reacting to the cursor"><source src="../assets/w-user.mp4" type="video/mp4" /></video></figure>
+      </div>
+      <section class="note narrow-note fade">
+        <p class="M">
+          The illustration uses five colors, one for each of the five Human Design
+          types. Some elements connect and overlap, showing compatibility between
+          certain types, while others stay apart to reflect difference and
+          individuality.
+        </p>
+      </section>
+
+      <!-- on the page -->
+      <figure class="media block fade">
+        <video autoplay muted loop playsinline preload="metadata" poster="../assets/w-process.jpg" aria-label="The illustration as the cover of the WIRED article page">
+          <source src="../assets/w-process.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <figure class="media block fade">
+        <video autoplay muted loop playsinline preload="metadata" poster="../assets/w-cover.jpg" aria-label="The article on a laptop and a phone">
+          <source src="../assets/w-cover.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <section class="note last fade">
+        <a class="pill S" href="https://mariaromerogodoy.github.io/Illustration/" target="_blank" rel="noopener">Try it out ↗</a>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER (same as the portfolio) ============ -->
+    <footer class="pf-footer">
+      <div class="pf-info">
+        <a href="mailto:Marg4rg@gmail.com">Marg4rg@gmail.com</a>
+        <a href="../assets/Maria-Romero-Godoy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <ul class="pf-social" aria-label="Social links">
+        <li><a class="pf-chip" href="https://www.linkedin.com/in/mariaromgod" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="pf-chip" href="https://www.instagram.com/romgod.designs/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="pf-chip" href="https://open.spotify.com/user/4rlfytwvic0ai12sfbmx7o3oh?si=6b652dae7d2a42d0" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a class="pf-chip" href="https://github.com/mariaromerogodoy" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

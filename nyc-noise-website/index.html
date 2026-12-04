@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NYC Noise | Noise Code, a case study by Maria Romero Godoy</title>
+    <meta
+      name="description"
+      content="Noise Code is an interactive map that makes New York City noise complaints easy to explore. A UX case study by Maria Romero Godoy."
+    />
+    <link rel="icon" type="image/png" href="../assets/faviconlogo.png" />
+    <link rel="preload" href="../fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portfolio.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <!-- ============ NAV (same as the portfolio) ============ -->
+    <header class="pf-nav">
+      <a class="pf-brand" href="../index.html"><img class="pf-icon" src="../assets/faviconlogo.png" alt="" />Maria Romero Godoy</a>
+      <nav class="pf-links" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+      <a class="pf-btn pf-mail" href="mailto:Marg4rg@gmail.com"><span class="mail-short">Email me</span><span class="mail-full">Marg4rg@gmail.com</span></a>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <div class="hero-map" aria-hidden="true">
+          <img src="assets/nyc-map.png" width="1485" height="1482" alt="" />
+        </div>
+        <div class="hero-copy">
+          <h1 class="hero-title"><span class="line"><span>NYC is loud.</span></span></h1>
+          <p class="hero-sub" data-reveal style="--d: 600ms">
+            An interactive map that makes the city’s noise complaints easy to
+            explore.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ STATEMENT ============ -->
+      <section class="scene statement" data-scene="statement">
+        <div class="sticky">
+          <p class="statement-text" data-split>
+            Noise complaint data is public, but it lives in huge datasets. Noise
+            Code turns it into a clear map anyone can explore.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCT IN MOTION ============ -->
+      <section class="scene reveal-video" data-scene="video">
+        <div class="sticky">
+          <div class="video-frame">
+            <video autoplay muted loop playsinline preload="metadata" poster="../assets/n-hero.jpg" aria-label="Noise Code in use: the map of complaints with the filter panel open">
+              <source src="../assets/n-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="video-cap">Noise Code on desktop</p>
+        </div>
+      </section>
+
+      <!-- ============ RESEARCH ============ -->
+      <section class="section research">
+        <div class="wrap research-grid">
+          <figure class="form-photo" data-reveal>
+            <img src="assets/police-form.webp" width="378" height="504" alt="A paper noise complaint form on a clipboard at an NYPD precinct" loading="lazy" />
+          </figure>
+          <div class="research-copy">
+            <h2 class="display" data-reveal style="--d: 80ms">Police user research</h2>
+            <p class="lead" data-reveal style="--d: 160ms">
+              To understand how noise complaints are received and handled, I
+              spoke directly with the people responsible for responding to them.
+              I visited an NYPD precinct to learn what happens after someone
+              reports a noise complaint.
+            </p>
+          </div>
+        </div>
+
+        <div class="wrap questions">
+          <h3 class="headline" data-reveal>User questions</h3>
+          <div class="q-cards">
+            <article class="q-card" data-reveal style="--d: 0ms">
+              <span class="q-num">01</span>
+              <p>Can you walk me through what typically happens from the moment a noise complaint is received until the case is considered resolved or closed?</p>
+            </article>
+            <article class="q-card" data-reveal style="--d: 140ms">
+              <span class="q-num">02</span>
+              <p>What are the biggest challenges you encounter when responding to noise complaints, and can you describe a recent example?</p>
+            </article>
+            <article class="q-card" data-reveal style="--d: 280ms">
+              <span class="q-num">03</span>
+              <p>How do you determine what action to take on a noise complaint, and what factors influence whether a case is considered resolved?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROBLEM → SOLUTION ============ -->
+      <section class="scene data-scene" data-scene="data">
+        <div class="sticky">
+          <div class="wrap data-grid">
+            <div class="data-copy">
+              <div class="data-step s1">
+                <h2 class="display">Public, but hard to read</h2>
+                <p>
+                  Information about complaints is publicly available, but it is
+                  presented through large datasets that make it hard to
+                  understand case statuses or see which areas receive the most
+                  complaints.
+                </p>
+              </div>
+              <div class="data-step s2">
+                <h2 class="display">One clear map</h2>
+                <p>
+                  An interactive visual map that organizes complaints with a
+                  color and shape system, filters for type, time, frequency and
+                  status, and a search for any address or neighborhood.
+                </p>
+              </div>
+            </div>
+            <div class="data-stage" aria-hidden="true">
+              <div class="sheet">
+                <div class="sheet-head"><span>Complaint type</span><span>Time</span><span>At address</span><span>Status</span></div>
+                <div class="sheet-rows" id="sheetRows"></div>
+              </div>
+              <img class="data-map" src="assets/nyc-map.png" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SYSTEM THINKING ============ -->
+      <section class="section thinking">
+        <div class="wrap">
+          <h2 class="display" data-reveal style="--d: 80ms">System thinking</h2>
+          <ol class="steps" data-reveal="fade">
+            <li class="step" style="--d: 200ms">
+              <span class="step-num">01</span>
+              <h3>Ideation</h3>
+              <p>A Python class changed how I thought about data: huge amounts of information can be organized into something visual and easy to understand. When I saw the challenge, my mind went straight to data visualization.</p>
+            </li>
+            <li class="step" style="--d: 450ms">
+              <span class="step-num">02</span>
+              <h3>Choosing the platform</h3>
+              <p>I chose a website rather than an app because it is more accessible, and lets anyone search for and explore the noise complaints in their area.</p>
+            </li>
+            <li class="step" style="--d: 700ms">
+              <span class="step-num">03</span>
+              <h3>Designing</h3>
+              <p>Not everyone sees color the same way, so the system uses shapes and colors together to tell complaint types apart. That makes the map readable for more people.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ SHAPE SYSTEM ============ -->
+      <section class="section shapes-sec">
+        <div class="wrap">
+          <div class="shapes-head">
+            <h2 class="display" data-reveal style="--d: 80ms">Shapes inspired by sound</h2>
+            <p class="lead" data-reveal style="--d: 160ms">
+              The shapes are inspired by music and sound. A soft blur shows how
+              noise moves and spreads through space, giving the map a sense of
+              movement rather than feeling static.
+            </p>
+          </div>
+          <ul class="shape-grid" id="shapeGrid"></ul>
+        </div>
+      </section>
+
+      <!-- ============ FILTERS ============ -->
+      <section class="section filters-sec">
+        <div class="wrap">
+          <h2 class="display" data-reveal style="--d: 80ms">Ordered by what matters</h2>
+          <p class="lead" data-reveal style="--d: 160ms">
+            The filter order comes straight from the research. Complaint type
+            comes first because the police told me it is the most important
+            detail.
+          </p>
+          <figure class="filters-img" data-reveal style="--d: 200ms">
+            <img src="assets/filters-explained.webp" width="2400" height="1350" alt="The Noise Code filter panel with notes: complaint type first, then time filed, quantity of complaints at an address, and status" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ FINAL PRODUCT: the screens ============ -->
+      <section class="scene screens" data-scene="screens">
+        <div class="sticky">
+          <div class="wrap screens-grid">
+            <div class="screens-copy">
+              <h2 class="display">Noise Code</h2>
+              <ol class="screen-steps" id="screenSteps">
+                <li class="on"><b>Home</b>The whole city at a glance, every complaint as a shape.</li>
+                <li><b>Filter settings</b>Open the panel to choose what you want to see.</li>
+                <li><b>Filtered map</b>Narrow by type, time, frequency and status.</li>
+                <li><b>Complaint details</b>Zoom into an address to see each case and its status.</li>
+                <li><b>Report a noise</b>File a new complaint right from the map.</li>
+              </ol>
+              <div class="screens-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="laptop">
+              <div class="laptop-screen">
+                <img class="shot on" src="assets/screen-home.webp" alt="Noise Code home: a map of New York covered in colored complaint shapes" />
+                <img class="shot" src="assets/screen-filters.webp" alt="The filter panel open beside the map" loading="lazy" />
+                <img class="shot" src="assets/screen-filtered.webp" alt="The map after filtering, showing fewer complaints" loading="lazy" />
+                <img class="shot" src="assets/screen-details.webp" alt="A zoomed in street with complaint details for one address" loading="lazy" />
+                <img class="shot" src="assets/screen-report.webp" alt="The Report a Noise form over the map" loading="lazy" />
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FLOWS ============ -->
+      <section class="scene flows" data-scene="flows">
+        <div class="sticky">
+          <div class="wrap flows-head">
+            <h2 class="display">Two ways through the city</h2>
+          </div>
+          <div class="track" id="flowTrack">
+            <div class="flow-label">Explore complaints</div>
+            <figure class="frame"><img src="assets/screen-home.webp" alt="" loading="lazy" /><figcaption>01 · Open the map</figcaption></figure>
+            <figure class="frame"><img src="assets/screen-filters.webp" alt="" loading="lazy" /><figcaption>02 · Open filters</figcaption></figure>
+            <figure class="frame"><img src="assets/screen-filtered.webp" alt="" loading="lazy" /><figcaption>03 · Apply filters</figcaption></figure>
+            <figure class="frame"><img src="assets/screen-details.webp" alt="" loading="lazy" /><figcaption>04 · See an address</figcaption></figure>
+            <div class="flow-label">Report a noise</div>
+            <figure class="frame"><img src="assets/screen-home.webp" alt="" loading="lazy" /><figcaption>01 · Open the map</figcaption></figure>
+            <figure class="frame"><img src="assets/screen-report.webp" alt="" loading="lazy" /><figcaption>02 · Fill in the report</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ FOOTER (same as the portfolio) ============ -->
+    <footer class="pf-footer">
+      <div class="pf-info">
+        <a href="mailto:Marg4rg@gmail.com">Marg4rg@gmail.com</a>
+        <a href="../assets/Maria-Romero-Godoy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <ul class="pf-social" aria-label="Social links">
+        <li><a class="pf-chip" href="https://www.linkedin.com/in/mariaromgod" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="pf-chip" href="https://www.instagram.com/romgod.designs/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="pf-chip" href="https://open.spotify.com/user/4rlfytwvic0ai12sfbmx7o3oh?si=6b652dae7d2a42d0" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a class="pf-chip" href="https://github.com/mariaromerogodoy" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
