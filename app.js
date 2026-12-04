@@ -25,7 +25,7 @@
       desc: "A travel health app for planning a trip and finding the right medicine abroad.",
       cover: "companion",
       thumb: "CompanionThumbnail",
-      link: "companion-website/index.html", // full case study site
+      link: "companion/index.html", // full case study site
       ar: 3248 / 2552,
     },
     {
