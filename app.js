@@ -616,7 +616,7 @@
   // Each item: [file name, width / height, caption, "video" if it is an .mp4 with a .jpg poster]
   // chips: the mediums shown under the title, like the home cards. link: opens that site instead of the pop up.
   var ARCHIVE = [
-    { title: "Don't hurt the Coral", chips: ["Game", "Coding"], more: "Play game", link: "https://mariaromerogodoy.github.io/RomGod-Arcade/neartheocean/index.html", items: [["arcade-5.gif", 434 / 246, ""]] },
+    { title: "Don't hurt the Coral", chips: ["Game", "Coding"], more: "Play game", link: "https://mariaromerogodoy.github.io/RomGod-Arcade/neartheocean/index.html", items: [["arcade-5", 1280 / 720, "", "video"]] },
     { title: "En mi casa", chips: ["Book design"], items: [
       ["pr-encasa.webp", 1400 / 1700, "Book"],
       ["p-encasa-anim", 900 / 1100, "Animation", "video"],
