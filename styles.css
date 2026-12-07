@@ -282,7 +282,15 @@ main {
 }
 .hero-title {
   max-width: 15ch;
-  font-size: 22px;
+}
+/* your name on the home page and the archive title share the same Helvetica look */
+.hero-title,
+.archive-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 @media (min-width: 900px) {
   .hero-title {
@@ -293,8 +301,9 @@ main {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* room for the tail of the y so it is not cut off */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 .hero-title .w > span {
   display: inline-block;
@@ -555,6 +564,13 @@ main {
     --h: 240px;
   }
 }
+/* phones: one piece per row, full width, so nothing leaves a gap on the right */
+@media (max-width: 559px) {
+  .archive-item,
+  .archive-item .print {
+    width: 100%;
+  }
+}
 .archive-item .frame img,
 .archive-item .frame video {
   transition: transform 0.9s var(--out);
@@ -587,7 +603,7 @@ main {
 /* archive pop up: a super plain window, only white and grey */
 .archive-pop {
   margin: auto;
-  width: min(94vw, 1200px);
+  width: min(92vw, 960px);
   max-height: 90vh;
   padding: 0;
   border: 1px solid #dcdcdc;
@@ -644,6 +660,8 @@ main {
 .win-close {
   position: relative;
   cursor: pointer;
+  background: #ff5f57;
+  outline: none;
   transition: background 0.2s;
 }
 .win-close::before,
@@ -654,8 +672,7 @@ main {
   top: 5.5px;
   width: 6px;
   height: 1.2px;
-  background: #6f6f6f;
-  transition: background 0.2s;
+  background: #8a1c16;
 }
 .win-close::before {
   transform: rotate(45deg);
@@ -663,18 +680,17 @@ main {
 .win-close::after {
   transform: rotate(-45deg);
 }
+/* no dark ring around the close button; it turns a deeper red instead */
+.win-close:focus,
+.win-close:focus-visible {
+  outline: none;
+}
 .win-close:hover,
 .win-close:focus-visible {
-  background: #9a9a9a;
-}
-.win-close:hover::before,
-.win-close:hover::after,
-.win-close:focus-visible::before,
-.win-close:focus-visible::after {
-  background: #fff;
+  background: #e0443c;
 }
 .archive-pop-body {
-  --h: min(58vh, 540px);
+  --h: min(68vh, 640px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -687,6 +703,12 @@ main {
   .archive-pop-body {
     --h: 320px;
     padding: 20px 16px 24px;
+  }
+}
+/* phones: each piece in the pop up is full width */
+@media (max-width: 559px) {
+  .archive-pop-body .print {
+    width: 100%;
   }
 }
 
@@ -1516,8 +1538,14 @@ main {
   .nav-links {
     gap: 12px;
   }
-  .nav-links a[href="#about"] {
-    display: none;
+  /* small phones: logo only, so Work, Archive and About all fit */
+  .nav-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 

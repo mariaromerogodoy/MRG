@@ -617,7 +617,11 @@
   // chips: the mediums shown under the title, like the home cards. link: opens that site instead of the pop up.
   var ARCHIVE = [
     { title: "Don't hurt the Coral", chips: ["Game", "Coding"], more: "Play game", link: "https://mariaromerogodoy.github.io/RomGod-Arcade/neartheocean/index.html", items: [["arcade-5", 1280 / 720, "", "video"]] },
-    { title: "En mi casa", chips: ["Book design"], items: [
+    { title: "Open Design", chips: ["Print"], desc: "A CMYK print inspired by printing marks and bleeds. I used them as my guidelines for this print, to keep myself organized and to help with the registration.", items: [
+      ["pr-opendesign.jpg", 2000 / 1500, ""],
+      ["pr-opendesign-print.jpg", 1220 / 1800, ""],
+    ]},
+    { title: "En mi casa y con mi gente", chips: ["Book design"], desc: "En mi casa y con mi gente is a book about home and what it means to me. For me, home has never been tied to one place. It’s a feeling I carry with me, found in the people I love, in my culture, in memories and in quiet moments. Each chapter opens with a Lotería card I designed to hint at what that section explores, using photos from my family’s picture album.", items: [
       ["pr-encasa.webp", 1400 / 1700, "Book"],
       ["p-encasa-anim", 900 / 1100, "Animation", "video"],
       ["pr-loteria-03.webp", 576 / 792, "La Virgen"],
@@ -629,16 +633,16 @@
     ]},
     { title: "Our Digital Best Friends", chips: ["Book design"], items: [["p-cernettes", 1, "", "video"]] },
     { title: "Inverse", chips: ["Screen print"], items: [
-      ["pr-visa-wall.webp", 1350 / 1800, ""],
       ["pr-visa-hand.webp", 1350 / 1800, ""],
+      ["pr-visa-wall.webp", 1350 / 1800, ""],
     ]},
-    { title: "Inverse", chips: ["Screen print"], items: [
-      ["pr-inverse.webp", 2048 / 1520, ""],
-      ["pr-inverse-floor.webp", 1638 / 2048, "Test"],
-    ]},
+    { title: "La Virgen poker", chips: ["Screen print"], items: [["pr-poker-1.webp", 1400 / 1818, ""]] },
     { title: "Find me a starfish", chips: ["Apparel", "Typography"], items: [["p-starfish.webp", 1400 / 933, ""]] },
     { title: "Lost till found", chips: ["Printmaking"], items: [["pr-lost.webp", 1373 / 2048, ""]] },
-    { title: "La Virgen poker", chips: ["Screen print"], items: [["pr-poker-1.webp", 1400 / 1818, ""]] },
+    { title: "Inverse", chips: ["Screen print"], desc: "The biggest print I’ve ever made, at 21 × 26 inches. It’s a flower where I inverted the colors of the background and the flower to play around with hierarchy.", items: [
+      ["pr-inverse-floor.webp", 1638 / 2048, ""],
+      ["pr-inverse.webp", 2048 / 1520, ""],
+    ]},
     { title: "Buy me stuff", chips: ["Screen print"], items: [["pr-poker-2.webp", 1400 / 1818, ""]] },
     { title: "Para mi mamá", chips: ["Print"], desc: "A print I made for my mom, who is very religious. I’m not, so it’s a thank you to her and a reflection on our differences: I don’t share her faith, but I will always respect what she believes in.", items: [["pr-virgen.webp", 1034 / 1625, ""]] },
   ];
@@ -859,29 +863,61 @@
         return archivePiece(r, g.title + (r[2] ? " " + r[2] : ""), r[2], false);
       }).join("") + (g.desc ? '<div class="archive-pop-desc"><p>' + g.desc + "</p></div>" : "");
       pop.showModal();
+      justifyPop();
     });
     function closePop() { pop.close(); }
     $("#archivePopClose").addEventListener("click", closePop);
     pop.addEventListener("click", function (e) { if (e.target === pop) closePop(); });
     pop.addEventListener("close", function () { popBody.innerHTML = ""; });
 
-    // the last row of the archive is usually short: grow its pieces (same height as each other)
-    // so the row reaches the full width, like the rows above it
-    function fillLastArchiveRow() {
-      var grid = $("#printsGrid");
-      var items = [].slice.call(grid.querySelectorAll(".archive-item"));
+    // justified rows: every row reaches both edges. Pieces are added to a row until they would be
+    // shorter than the normal height (--h), then the row is sized to fill the width exactly.
+    // Everything in a row is the same height and nothing is cropped. Used by the archive and its pop up.
+    function justifyRows(box, items) {
       items.forEach(function (el) { el.style.removeProperty("--h"); });
-      if (!items.length || grid.offsetWidth === 0 || window.innerWidth < 760) return;
-      var lastTop = items[items.length - 1].offsetTop;
-      var last = items.filter(function (el) { return Math.abs(el.offsetTop - lastTop) < 4; });
-      if (last.length < 2) return;
-      var gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-      var sumAr = last.reduce(function (t, el) { return t + parseFloat(el.style.getPropertyValue("--ar")); }, 0);
-      var h = (grid.clientWidth - gap * (last.length - 1)) / sumAr;
-      last.forEach(function (el) { el.style.setProperty("--h", Math.floor(h) + "px"); });
+      if (!items.length || box.offsetWidth === 0 || window.innerWidth < 560) return;
+      var cs = getComputedStyle(box);
+      var gap = parseFloat(cs.columnGap) || 0;
+      var target = parseFloat(cs.getPropertyValue("--h")) || 360;
+      // inner width (no scrollbar), less a pixel so rounding never pushes the last piece onto the next line
+      var W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1;
+      var row = [], sumAr = 0;
+      function heightFor(n, ar) { return (W - gap * (n - 1)) / ar; }
+      function setRow(els, h) { els.forEach(function (el) { el.style.setProperty("--h", h + "px"); }); }
+      items.forEach(function (el) {
+        var ar = parseFloat(el.style.getPropertyValue("--ar"));
+        row.push(el);
+        sumAr += ar;
+        var h = heightFor(row.length, sumAr);
+        if (h > target) return;
+        // the row is full: end it here, or one piece earlier if that is closer to the normal height
+        var hPrev = row.length > 1 ? heightFor(row.length - 1, sumAr - ar) : Infinity;
+        if (hPrev - target < target - h) {
+          setRow(row.slice(0, -1), hPrev);
+          row = [el];
+          sumAr = ar;
+        } else {
+          setRow(row, h);
+          row = [];
+          sumAr = 0;
+        }
+      });
+      // last row: fill the width too, unless that would make it much taller than the others
+      if (row.length) {
+        var h = heightFor(row.length, sumAr);
+        setRow(row, h <= target * 1.5 ? h : target);
+      }
     }
-    // runs when the archive is first shown and whenever its width changes
-    new ResizeObserver(fillLastArchiveRow).observe($("#printsGrid"));
+    function justifyArchive() {
+      var grid = $("#printsGrid");
+      justifyRows(grid, [].slice.call(grid.querySelectorAll(".archive-item")));
+    }
+    function justifyPop() {
+      justifyRows(popBody, [].slice.call(popBody.querySelectorAll(".print")));
+    }
+    // runs when the archive or the pop up is first shown and whenever its width changes
+    new ResizeObserver(justifyArchive).observe($("#printsGrid"));
+    new ResizeObserver(justifyPop).observe(popBody);
   }
 
   function initFilters() {
