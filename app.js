@@ -769,12 +769,12 @@
             p.thumb +
             '.mp4" poster="assets/covers/' +
             p.cover +
-            '.webp" aria-label="' +
+            '.jpg" aria-label="' +
             p.title +
             ' preview"></video>'
           : '<img src="assets/covers/' +
             p.cover +
-            '.webp" alt="' +
+            '.jpg" alt="' +
             p.title +
             ' cover" loading="lazy">') +
         (p.hover
@@ -1326,7 +1326,7 @@
       "</span></div>" +
       '<div class="next-media"><img src="assets/covers/' +
       nx.cover +
-      '.webp" alt="' +
+      '-still.jpg" alt="' +
       nx.title +
       ' cover" loading="lazy"></div></div></a>' +
       "</article>"
