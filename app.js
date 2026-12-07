@@ -800,6 +800,27 @@
     }
     $("#grid").innerHTML = PROJECTS.map(card).join("");
 
+    // selected work: two projects per row, each pair sized to the same height so the row
+    // fills the full width (nothing cropped). Phones keep one full-width project per row.
+    function justifyGrid() {
+      var grid = $("#grid");
+      var cards = $$("#grid .card").filter(function (c) { return !c.hidden; });
+      cards.forEach(function (c) { c.style.removeProperty("--h"); });
+      if (grid.offsetWidth === 0 || window.innerWidth < 760) return;
+      var cs = getComputedStyle(grid);
+      var gap = parseFloat(cs.columnGap) || 0;
+      // inner width, less a pixel so rounding never pushes the second project onto the next line
+      var W = grid.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1;
+      for (var i = 0; i + 1 < cards.length; i += 2) {
+        var pair = cards.slice(i, i + 2);
+        var sumAr = pair.reduce(function (t, c) { return t + parseFloat(c.style.getPropertyValue("--ar")); }, 0);
+        var h = (W - gap) / sumAr;
+        pair.forEach(function (c) { c.style.setProperty("--h", h + "px"); });
+      }
+      // an odd project out stays at the normal height, centered
+    }
+    new ResizeObserver(justifyGrid).observe($("#grid"));
+
     // facts
     $("#facts").innerHTML = FACTS.map(function (f) {
       var body = f.rows
