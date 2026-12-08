@@ -262,15 +262,33 @@
   /* ---------- 5. Features: sticky visual follows the step in view ---------- */
   if (features) {
     const steps = $$('.step', features);
+    const visual = $('.features-visual', features);
+    const fvs = $$('.fv', features);
+    let visualOn = false;
+    // only the video of the step in view plays, and only while the visual is on screen
+    const playActive = () => {
+      fvs.forEach((v) => {
+        const mine = visualOn && v.classList.contains('fv' + features.dataset.active);
+        if (mine) v.play().catch(() => {});
+        else v.pause();
+      });
+    };
     steps[0].classList.add('is-current');
     const stepIO = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         features.dataset.active = e.target.dataset.step;
         steps.forEach((st) => st.classList.toggle('is-current', st === e.target));
+        playActive();
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
     steps.forEach((st) => stepIO.observe(st));
+    if (visual) {
+      new IntersectionObserver(([e]) => {
+        visualOn = e.isIntersecting && getComputedStyle(visual).display !== 'none';
+        playActive();
+      }).observe(visual);
+    }
   }
 
   /* ---------- 6. Tabs that scrub their scene ---------- */
@@ -285,7 +303,8 @@
   $$('.stepper button').forEach((t) => t.addEventListener('click', () => scrubTo('process', Number(t.dataset.i), 3)));
 
   /* ---------- 7. Only play the video while it is on screen ---------- */
-  $$('video[autoplay]').forEach((v) => {
+  // data-play: like autoplay, but never loads while hidden (the phone-only feature videos)
+  $$('video[autoplay], video[data-play]').forEach((v) => {
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play().catch(() => {});
       else v.pause();

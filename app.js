@@ -24,7 +24,7 @@
       chips: ["UI UX", "Product", "Brand"],
       desc: "A travel health app for planning a trip and finding the right medicine abroad.",
       cover: "companion",
-      thumb: "CompanionThumbnail",
+      thumb: "CompanionThumbnail-2",
       link: "companion/index.html", // full case study site
       ar: 3248 / 2552,
     },

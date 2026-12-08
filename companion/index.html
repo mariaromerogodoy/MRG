@@ -17,7 +17,7 @@
       property="og:description"
       content="Medical assistance for when you are abroad. Research, brand, iterations and user testing."
     />
-    <meta property="og:image" content="assets/img/mockups/hero-phones.webp" />
+    <meta property="og:image" content="assets/img/screens/final/home.png" />
     <link rel="icon" type="image/png" href="../assets/faviconlogo.png" />
     <link
       rel="preload"
@@ -42,7 +42,7 @@
     >
       <symbol id="lockup" viewBox="0 0 1163 640.06">
         <path
-          style="fill: var(--star-fill, #5551ff)"
+          style="fill: var(--star-fill, #2e00a1)"
           d="M469.13 204.69L523.85 256.7L585.41 316.44C592.25 323.08 598.69 342.09 596.88 349.94C595.27 356.68 584.81 364.83 576.26 369.35L471.55 424.68C461.19 430.11 448.82 432.42 449.32 445.5L1078.28 445.5C1079.89 442.58 1079.99 438.15 1077.68 431.62C1058.27 423.57 1025.88 413.61 1006.87 404.46L923.38 364.22C908.29 356.98 874.9 343.3 876.71 323.28C879.83 290.29 902.46 262.63 917.04 232.66C924.99 216.26 934.25 199.66 944.2 183.37C952.75 169.29 930.62 150.38 916.14 159.53C906.28 165.77 894.71 176.43 871.38 190.21L830.44 214.35C812.03 225.21 801.97 233.76 773.21 236.08C771.4 236.18 769.38 235.17 768.38 233.56C747.66 198.46 728.95 162.45 709.03 124.02L651.6 13.28C644.76 0 624.14 1.21 625.04 14.79L626.85 42.35L628.36 92.84C629.37 127.54 630.98 161.74 633.79 195.74C634.8 208.01 637.42 236.38 611.87 227.93C591.35 221.09 564.79 208.82 542.26 198.86L444.79 155.81C441.07 154.2 433.43 152.99 430.41 152.99C427.29 152.99 429.8 165.16 432.12 167.48L469.34 204.69L469.13 204.69"
         />
         <g style="fill: var(--word-fill, currentColor)">
@@ -189,14 +189,29 @@
             </h1>
             <p class="hero-tag">Medical assistance for when you are abroad</p>
           </div>
-          <div class="hero-phones">
-            <img
-              src="assets/img/mockups/hero-phones.webp"
-              width="1254"
-              height="1700"
-              alt="Two iPhones showing Companion: the home screen greeting Alice, and a saved list of medicines and nearby hospitals."
-              fetchpriority="high"
-            />
+          <div
+            class="hero-phones"
+            role="img"
+            aria-label="Two iPhones showing Companion: the home screen greeting Alice, and a saved list of medicines and nearby hospitals."
+          >
+            <div class="phone hp-back">
+              <div class="screen">
+                <img
+                  src="assets/img/screens/final/saved.png"
+                  alt=""
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+            <div class="phone hp-front">
+              <div class="screen">
+                <img
+                  src="assets/img/screens/final/home.png"
+                  alt=""
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
           </div>
           <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
         </div>
@@ -219,38 +234,6 @@
               they need by providing reassurance and guidance whenever they need
               medical advice abroad
             </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ FILM (60-second motion graphic) ============ -->
-      <section class="reel" aria-label="Companion in 60 seconds">
-        <div class="wrap reel-head">
-          <h2 class="headline" data-reveal style="--d: 80ms">
-            Companion in 60 seconds
-          </h2>
-        </div>
-        <div class="reel-stage" data-scene="reel">
-          <div class="reel-frame" id="reel">
-            <video
-              preload="none"
-              playsinline
-              poster="assets/img/brand/film-poster.webp"
-              aria-label="Companion motion graphic, 60 seconds, with sound"
-            >
-              <source src="assets/video/Companion-film.mp4" type="video/mp4" />
-            </video>
-            <button
-              class="reel-play"
-              type="button"
-              aria-label="Play the Companion film with sound"
-            >
-              <span class="reel-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
-              </span>
-              <span class="reel-label">Watch the film</span>
-              <span class="reel-time">1:00</span>
-            </button>
           </div>
         </div>
       </section>
@@ -523,8 +506,8 @@
               >
                 <defs>
                   <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#BFBEFF" stop-opacity="0.65" />
-                    <stop offset="1" stop-color="#BFBEFF" stop-opacity="0.05" />
+                    <stop offset="0" stop-color="#BCABE7" stop-opacity="0.65" />
+                    <stop offset="1" stop-color="#BCABE7" stop-opacity="0.05" />
                   </linearGradient>
                   <clipPath id="areaClip">
                     <rect
@@ -818,13 +801,20 @@
           <div class="features" data-active="1">
             <div class="features-steps">
               <article class="step" data-step="1">
-                <img
+                <video
                   class="step-img"
-                  src="assets/img/mockups/compare-fan.webp"
-                  alt="Companion medicine detail screen for Advil, with local comparison cards for Loratadina beside it"
-                  loading="lazy"
-                  decoding="async"
-                />
+                  data-play
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  width="720"
+                  height="1200"
+                  poster="assets/img/screens/final/compare.jpg"
+                  aria-label="Companion comparing local medicine and hospitals while abroad"
+                >
+                  <source src="assets/video/compare.mp4" type="video/mp4" />
+                </video>
                 <span class="step-num">FEATURE 01</span>
                 <h3 class="headline">Compare it to what you know</h3>
                 <p>
@@ -842,19 +832,27 @@
                 </div>
               </article>
               <article class="step" data-step="2">
-                <img
+                <video
                   class="step-img"
-                  src="assets/img/mockups/compare-phone.webp"
-                  alt="Companion compare screen listing local medicines like Loratadina, Omeprazol and Ibuprofeno with their home-country equivalents"
-                  loading="lazy"
-                  decoding="async"
-                />
+                  data-play
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  width="720"
+                  height="1200"
+                  poster="assets/img/screens/final/trip-prep.jpg"
+                  aria-label="Setting up a trip in Companion: trip type, medication and what to check before you go"
+                >
+                  <source src="assets/video/trip-prep.mp4" type="video/mp4" />
+                </video>
                 <span class="step-num">FEATURE 02</span>
                 <h3 class="headline">Know the local rules</h3>
                 <p>
-                  Companion helps travelers navigate country-specific medication
-                  rules and discover legal local alternatives, available over
-                  the counter or through a pharmacist.
+                  Before you leave, Companion asks where you’re going, for how
+                  long and what you take, then gives you a short list: what to
+                  pack, nearby pharmacies to save and the prescription rules to
+                  check.
                 </p>
                 <div class="scenario">
                   <span>Scenario</span>
@@ -867,13 +865,20 @@
                 </div>
               </article>
               <article class="step" data-step="3">
-                <img
+                <video
                   class="step-img"
-                  src="assets/img/mockups/wallet.webp"
-                  alt="Companion medical wallet card with blood type, conditions, allergies and emergency contacts, with an Add to Apple Wallet button"
-                  loading="lazy"
-                  decoding="async"
-                />
+                  data-play
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  width="720"
+                  height="1200"
+                  poster="assets/img/screens/final/passport.jpg"
+                  aria-label="Companion health passport, switching between English and Spanish, added to Apple Wallet"
+                >
+                  <source src="assets/video/passport.mp4" type="video/mp4" />
+                </video>
                 <span class="step-num">FEATURE 03</span>
                 <h3 class="headline">Your health passport</h3>
                 <p>
@@ -893,33 +898,42 @@
               </article>
             </div>
             <div class="features-visual" aria-hidden="true">
-              <img
+              <video
                 class="fv fv1"
-                src="assets/img/mockups/compare-fan.webp"
-                width="2000"
-                height="1550"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-              <img
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="720"
+                height="1200"
+                poster="assets/img/screens/final/compare.jpg"
+              >
+                <source src="assets/video/compare.mp4" type="video/mp4" />
+              </video>
+              <video
                 class="fv fv2"
-                src="assets/img/mockups/compare-phone.webp"
-                width="723"
-                height="1500"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-              <img
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="720"
+                height="1200"
+                poster="assets/img/screens/final/trip-prep.jpg"
+              >
+                <source src="assets/video/trip-prep.mp4" type="video/mp4" />
+              </video>
+              <video
                 class="fv fv3"
-                src="assets/img/mockups/wallet.webp"
-                width="1254"
-                height="1700"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="720"
+                height="1200"
+                poster="assets/img/screens/final/passport.jpg"
+              >
+                <source src="assets/video/passport.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
         </div>
@@ -938,9 +952,9 @@
           <div class="fan-stage">
             <img
               class="fan-card"
-              src="assets/img/screens/draft3/card-1.webp"
-              width="361"
-              height="396"
+              src="assets/img/screens/final/card-1.png"
+              width="359"
+              height="394"
               alt="Comparison card: Loratadina, 22,100 COP, most recommended by locals"
               loading="lazy"
               decoding="async"
@@ -948,9 +962,9 @@
             />
             <img
               class="fan-card"
-              src="assets/img/screens/draft3/card-4.webp"
-              width="361"
-              height="396"
+              src="assets/img/screens/final/card-4.png"
+              width="359"
+              height="394"
               alt="Comparison card: Ibuprofeno, 31,950 COP, most similar"
               loading="lazy"
               decoding="async"
@@ -958,9 +972,9 @@
             />
             <img
               class="fan-card"
-              src="assets/img/screens/draft3/card-3.webp"
-              width="361"
-              height="396"
+              src="assets/img/screens/final/card-3.png"
+              width="359"
+              height="394"
               alt="Comparison card: Loratadina, 21,950 COP"
               loading="lazy"
               decoding="async"
@@ -968,9 +982,9 @@
             />
             <img
               class="fan-card"
-              src="assets/img/screens/draft3/card-2.webp"
-              width="361"
-              height="396"
+              src="assets/img/screens/final/card-2.png"
+              width="359"
+              height="394"
               alt="Comparison card: Advil Max, 17,350 COP"
               loading="lazy"
               decoding="async"
@@ -981,32 +995,58 @@
       </section>
 
       <!-- Motion -->
-      <section class="section" aria-label="Home screen in motion">
+      <section class="section" aria-label="Finding medical help">
         <div class="wrap">
           <div class="motion-block">
-            <div class="phone" data-reveal="scale">
-              <div class="screen">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  poster="assets/img/screens/draft3/home-abroad.webp"
-                  aria-label="Screen recording of the Companion home screen while abroad"
-                >
-                  <source src="assets/video/home-abroad.mp4" type="video/mp4" />
-                </video>
-              </div>
+            <div class="clip" data-reveal="scale">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="720"
+                height="1200"
+                poster="assets/img/screens/final/medical-help.jpg"
+                aria-label="Scrolling through hospitals and clinics in the Medical Help tab"
+              >
+                <source src="assets/video/medical-help.mp4" type="video/mp4" />
+              </video>
             </div>
             <div>
               <h3 class="headline" data-reveal style="--d: 80ms">
-                A home that<br />travels with you
+                Help nearby,<br />at a glance
               </h3>
               <p data-reveal style="--d: 160ms">
-                Once you land, Companion’s home switches to your destination.
-                Your medical wallet, upcoming trips and a search for medical
-                equivalents are always one scroll away.
+                The Medical Help tab lists hospitals and clinics around you,
+                with what kind of care they offer and how far away they are,
+                next to the medicine you’ve saved.
+              </p>
+            </div>
+          </div>
+          <div class="motion-block flip">
+            <div class="clip" data-reveal="scale">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="720"
+                height="1200"
+                poster="assets/img/screens/final/hospital.jpg"
+                aria-label="Opening a hospital: opening hours, specialties and directions"
+              >
+                <source src="assets/video/hospital.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div>
+              <h3 class="headline" data-reveal style="--d: 80ms">
+                Everything before<br />you walk in
+              </h3>
+              <p data-reveal style="--d: 160ms">
+                Each place shows if it’s open, its specialties and hours, with
+                one tap to call, visit the website, save it or get directions.
               </p>
             </div>
           </div>
@@ -1098,7 +1138,7 @@
               A brand built<br />to reassure
             </h2>
             <p class="lead" data-reveal style="--d: 160ms">
-              One saturated purple, soft supporting neutrals, Poppins
+              One deep violet with soft lavender, warm neutrals, Poppins
               throughout, and lifestyle photography that puts the traveler
               first. This is the space the audit showed Companion could own.
             </p>
@@ -1179,43 +1219,26 @@
             <div class="tile t-palette" data-reveal>
               <span class="tile-label">Color</span>
               <div class="swatches">
-                <div
-                  class="swatch"
-                  style="--d: 100ms; background: #5551ff; color: #fff"
-                >
-                  <b>Purple</b>#5551FF
+                <div class="swatch" style="--d: 100ms; background: #2e00a1; color: #fff">
+                  <b>Violet</b>#2E00A1
                 </div>
-                <div class="swatch" style="--d: 170ms; background: #bfbeff">
-                  <b>Lilac</b>#BFBEFF
+                <div class="swatch" style="--d: 170ms; background: #bcabe7">
+                  <b>Lavender</b>#BCABE7
                 </div>
-                <div
-                  class="swatch"
-                  style="
-                    --d: 240ms;
-                    background: #ffffff;
-                    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-                  "
-                >
+                <div class="swatch" style="--d: 240ms; background: #ded8ed">
+                  <b>Mist</b>#DED8ED
+                </div>
+                <div class="swatch" style="--d: 310ms; background: #ffffff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08)">
                   <b>White</b>#FFFFFF
                 </div>
-                <div
-                  class="swatch"
-                  style="
-                    --d: 310ms;
-                    background: #ededed;
-                    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
-                  "
-                >
+                <div class="swatch" style="--d: 380ms; background: #ededed">
                   <b>Light Grey</b>#EDEDED
                 </div>
-                <div class="swatch" style="--d: 380ms; background: #a4a4a4">
-                  <b>Stone</b>#A4A4A4
+                <div class="swatch" style="--d: 450ms; background: #a2a19f">
+                  <b>Stone</b>#A2A19F
                 </div>
-                <div
-                  class="swatch"
-                  style="--d: 450ms; background: #000000; color: #fff"
-                >
-                  <b>Black</b>#000000
+                <div class="swatch" style="--d: 520ms; background: #19110f; color: #fff">
+                  <b>Ink</b>#19110F
                 </div>
               </div>
             </div>
@@ -1293,7 +1316,7 @@
         <div class="sticky">
           <img
             class="zoom-img"
-            src="assets/img/mockups/app-icon.webp"
+            src="assets/img/mockups/app-icon-violet.jpg"
             width="2000"
             height="1859"
             alt="Close-up of an iPhone home screen with the Companion app icon next to Calendar, Mail and Notes"
@@ -1375,36 +1398,42 @@
           </header>
           <div class="trio" data-scene="trio">
             <figure style="--speed: 140">
-              <img
-                src="assets/img/mockups/search-phone.webp"
-                width="629"
-                height="1500"
-                alt="Search screen with Tylenol, Advil and Motrin suggestions"
-                loading="lazy"
-                decoding="async"
-              />
+              <div class="phone">
+                <div class="screen">
+                  <img
+                    src="assets/img/screens/final/search-screen.png"
+                    alt="Search screen with Tylenol, Motrin and other suggestions"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
               <figcaption><b>01</b>Search</figcaption>
             </figure>
             <figure style="--speed: -60">
-              <img
-                src="assets/img/mockups/results-phone.webp"
-                width="723"
-                height="1500"
-                alt="Search results for Advil showing local and home-country options"
-                loading="lazy"
-                decoding="async"
-              />
+              <div class="phone">
+                <div class="screen">
+                  <img
+                    src="assets/img/screens/final/results.png"
+                    alt="Search results for Advil showing local and home-country options"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
               <figcaption><b>02</b>See local options</figcaption>
             </figure>
             <figure style="--speed: 200">
-              <img
-                src="assets/img/mockups/advil-phone.webp"
-                width="630"
-                height="1500"
-                alt="Advil detail screen with ingredients and a local Loratadina comparison card"
-                loading="lazy"
-                decoding="async"
-              />
+              <div class="phone">
+                <div class="screen">
+                  <img
+                    src="assets/img/screens/final/detail.png"
+                    alt="Advil detail screen with ingredients and a local Loratadina comparison card"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
               <figcaption><b>03</b>Compare the details</figcaption>
             </figure>
           </div>
@@ -1415,8 +1444,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/home.webp"
-                  alt="Final home screen: Hi Alice"
+                  src="assets/img/screens/final/home.png"
+                  alt="Home screen: Hi Alice"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1425,8 +1454,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/compare.webp"
-                  alt="Final compare screen"
+                  src="assets/img/screens/final/compare-tab.png"
+                  alt="Compare tab with local medicine"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1437,8 +1466,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/home-abroad.webp"
-                  alt="Final home screen while abroad"
+                  src="assets/img/screens/final/destination.png"
+                  alt="Where are you traveling?"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1447,8 +1476,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/detail.webp"
-                  alt="Final medicine detail screen"
+                  src="assets/img/screens/final/wallet-en.png"
+                  alt="Health passport in English"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1459,8 +1488,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/saved.webp"
-                  alt="Final saved screen"
+                  src="assets/img/screens/final/saved.png"
+                  alt="Saved medicine and hospitals"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1469,8 +1498,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/search.webp"
-                  alt="Final search screen"
+                  src="assets/img/screens/final/trip-type.png"
+                  alt="What kind of trip is it?"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1481,8 +1510,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/results.webp"
-                  alt="Final search results screen"
+                  src="assets/img/screens/final/hospital-screen.png"
+                  alt="Hospital page with specialties and hours"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1491,8 +1520,8 @@
             <div class="phone">
               <div class="screen">
                 <img
-                  src="assets/img/screens/draft3/duration.webp"
-                  alt="Final trip length calendar screen"
+                  src="assets/img/screens/final/packing.png"
+                  alt="Few things worth packing, before you go"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1507,7 +1536,7 @@
         <div class="sticky">
           <img
             class="closing-map"
-            src="assets/img/brand/map.webp"
+            src="assets/img/brand/map-violet.jpg"
             width="2600"
             height="1300"
             alt=""

@@ -1,6 +1,6 @@
 /* =========================================================
    Companion: case study
-   Palette: #5551FF  #BFBEFF  #EDEDED  #A4A4A4  #FFFFFF  #000000
+   Palette: #2E00A1  #BCABE7  #DED8ED  #EDEDED  #A2A19F  #FFFFFF  #19110F
    Type:    Poppins
    ========================================================= */
 
@@ -13,16 +13,17 @@
 }
 
 :root {
-  --purple: #5551ff;
-  --lilac: #bfbeff;
+  --purple: #2e00a1;
+  --lilac: #bcabe7;
+  --mist: #ded8ed;
   --sand: #ededed;
-  --grey: #a4a4a4;
+  --grey: #a2a19f;
   --white: #ffffff;
-  --black: #000000;
+  --black: #19110f;
 
   /* tints of the palette */
-  --lilac-soft: rgba(191, 190, 255, 0.38);
-  --sand-soft: rgba(225, 225, 225, 0.42);
+  --lilac-soft: rgba(188, 171, 231, 0.38);
+  --sand-soft: rgba(237, 237, 237, 0.42);
   --line: rgba(0, 0, 0, 0.09);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -197,7 +198,7 @@ button {
   transition: transform 0.5s var(--ease), background 0.4s;
 }
 .nav.is-dark {
-  background: rgba(85, 81, 255, 0.82);
+  background: rgba(46, 0, 161, 0.82);
   color: var(--white);
   border-color: rgba(255, 255, 255, 0.15);
 }
@@ -363,10 +364,20 @@ button {
     scale(calc(0.78 + var(--e) * 0.22));
   will-change: transform;
 }
-.hero-phones img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.hero-phones {
+  container-type: size;
+}
+.hero-phones .phone {
+  --w: 42cqh;
+  position: absolute;
+}
+.hero-phones .hp-back {
+  left: 0;
+  top: 7cqh;
+}
+.hero-phones .hp-front {
+  right: 0;
+  top: 0;
 }
 @media (max-aspect-ratio: 4/5) {
   .hero-phones {
@@ -383,8 +394,8 @@ button {
   transform: translate(-50%, -50%) scale(calc(0.4 + var(--e) * 0.6));
   background: radial-gradient(
     circle,
-    rgba(191, 190, 255, 0.55) 0%,
-    rgba(191, 190, 255, 0) 45%
+    rgba(188, 171, 231, 0.55) 0%,
+    rgba(188, 171, 231, 0) 45%
   );
   opacity: var(--e);
   pointer-events: none;
@@ -1247,10 +1258,16 @@ button {
   display: grid;
   place-items: center;
 }
+.fv,
+.step-img,
+.motion-block .clip video {
+  mix-blend-mode: multiply;
+}
 .features-visual .fv {
   grid-area: 1 / 1;
   max-height: 82vh;
   width: auto;
+  height: auto;
   max-width: 100%;
   object-fit: contain;
   opacity: 0;
@@ -1265,8 +1282,8 @@ button {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(191, 190, 255, 0.5),
-    rgba(191, 190, 255, 0) 65%
+    rgba(188, 171, 231, 0.5),
+    rgba(188, 171, 231, 0) 65%
   );
 }
 .features[data-active="1"] .fv1,
@@ -1290,6 +1307,7 @@ button {
   .step-img {
     display: block;
     width: 100%;
+    height: auto;
     max-width: 520px;
     margin: 0 auto 30px;
   }
@@ -1354,8 +1372,21 @@ button {
   max-width: 1000px;
   margin: 0 auto;
 }
-.motion-block .phone {
-  --w: clamp(220px, 24vw, 300px);
+.motion-block .clip {
+  width: clamp(240px, 30vw, 380px);
+}
+.motion-block .clip video {
+  width: 100%;
+  height: auto;
+}
+.motion-block + .motion-block {
+  margin-top: clamp(60px, 9vw, 130px);
+}
+.motion-block.flip {
+  grid-template-columns: 1fr auto;
+}
+.motion-block.flip .clip {
+  order: 2;
 }
 .motion-block p {
   margin-top: 22px;
@@ -1363,13 +1394,17 @@ button {
   font-size: 18px;
 }
 @media (max-width: 760px) {
-  .motion-block {
+  .motion-block,
+  .motion-block.flip {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
   }
   .motion-block p {
     margin-inline: auto;
+  }
+  .motion-block.flip .clip {
+    order: 0;
   }
 }
 
@@ -1425,7 +1460,7 @@ button {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(191, 190, 255, 0.7);
+  background: rgba(188, 171, 231, 0.7);
 }
 .map-wrap {
   padding: 34px 8px 30px;
@@ -1536,7 +1571,7 @@ button {
   width: 33.2%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(191, 190, 255, 0.55);
+  background: rgba(188, 171, 231, 0.55);
   transform: translate(-50%, -50%);
   transition: left 1.1s var(--ease), top 1.1s var(--ease);
 }
@@ -1724,8 +1759,11 @@ button {
   position: absolute;
   inset: 70px 24px 24px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+.swatch:first-child {
+  grid-column: 1 / -1;
 }
 .swatch {
   border-radius: 16px;
@@ -2274,9 +2312,8 @@ button {
   transform: translate3d(0, calc((0.5 - var(--p)) * var(--speed) * 1px), 0);
   will-change: transform;
 }
-.trio figure img {
-  width: 100%;
-  height: auto;
+.trio .phone {
+  --w: clamp(110px, 22vw, 300px);
 }
 .trio figcaption {
   margin-top: 18px;
@@ -2363,8 +2400,8 @@ button {
   inset: 0;
   background: radial-gradient(
     ellipse 60% 55% at 50% 50%,
-    rgba(85, 81, 255, 0.96) 25%,
-    rgba(85, 81, 255, 0) 100%
+    rgba(46, 0, 161, 0.96) 25%,
+    rgba(46, 0, 161, 0) 100%
   );
   pointer-events: none;
 }
