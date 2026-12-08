@@ -1274,18 +1274,6 @@ button {
   transform: translateY(40px) scale(0.94);
   transition: opacity 0.8s var(--ease), transform 1.1s var(--ease);
 }
-.features-visual::before {
-  content: "";
-  grid-area: 1 / 1;
-  width: 78%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(188, 171, 231, 0.5),
-    rgba(188, 171, 231, 0) 65%
-  );
-}
 .features[data-active="1"] .fv1,
 .features[data-active="2"] .fv2,
 .features[data-active="3"] .fv3 {
