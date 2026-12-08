@@ -62,15 +62,15 @@
       ar: 1398 / 1076,
     },
     {
-      slug: "web-illustration",
-      title: "Web Illustration",
-      tags: ["exp", "ui"],
-      chips: ["Illustration", "Creative coding"],
-      desc: "An animated illustration made of points that form human bodies.",
-      cover: "web-illustration",
-      thumb: "WiredIllustrationThumbnail",
-      link: "web-illustration-website/index.html", // full case study site
-      ar: 3294 / 2516,
+      slug: "drinkup",
+      title: "DrinkUp",
+      tags: ["ui"],
+      chips: ["UI UX", "Product"],
+      desc: "A mobile app for discovering drink spots and saving the places you love.",
+      cover: "drinkup",
+      thumb: "DrinkUpThumbnail",
+      link: "drinkup-website/index.html", // full case study site
+      ar: 1680 / 1320,
     },
     {
       slug: "trading-cards",
@@ -617,6 +617,12 @@
   // chips: the mediums shown under the title, like the home cards. link: opens that site instead of the pop up.
   var ARCHIVE = [
     { title: "Don't hurt the Coral", chips: ["Game", "Coding"], more: "Play game", link: "https://mariaromerogodoy.github.io/RomGod-Arcade/neartheocean/index.html", items: [["arcade-5", 1280 / 720, "", "video"]] },
+    { title: "Web Illustration", chips: ["Illustration", "Creative coding"], desc: "A digital, coded illustration made as a mock cover for the WIRED article “Human Design Is Blowing Up. Following It Might Make You Leave Your Spouse.” Built with JavaScript, HTML and CSS, it explores the idea that humans are inherently different. It uses five colors, one for each of the five Human Design types: some figures connect and overlap to show compatibility, while others stay apart to reflect difference and individuality.", items: [
+      ["../WiredIllustrationThumbnail", 3294 / 2516, "", "video"],
+      ["../WiredIllustrationSingle", 1212 / 1710, "", "video"],
+      ["../w-process", 1280 / 720, "On the article page", "video"],
+      ["../w-cover", 1279 / 724, "On a laptop and a phone", "video"],
+    ]},
     { title: "Open Design", chips: ["Print"], desc: "A CMYK print inspired by printing marks and bleeds. I used them as my guidelines for this print, to keep myself organized and to help with the registration.", items: [
       ["pr-opendesign.jpg", 2000 / 1500, ""],
       ["pr-opendesign-print.jpg", 1220 / 1800, ""],
@@ -862,7 +868,8 @@
       );
     }
     $("#printsGrid").innerHTML = ARCHIVE.map(function (g, i) {
-      var cover = g.items.filter(function (r) { return r[3] === "video"; })[0] || g.items[0];
+      // cover: the piece named by "cover" (its place in items, counting from 0), else the first video, else the first piece
+      var cover = g.cover != null ? g.items[g.cover] : g.items.filter(function (r) { return r[3] === "video"; })[0] || g.items[0];
       // title and mediums under the cover, the same as the home cards
       var meta =
         '<div class="card-meta"><span class="card-title">' + g.title + '</span><span class="chips">' +
@@ -870,7 +877,8 @@
         "</span></div>";
       var inner = archivePiece(cover, g.title, "", true, g.more || "Read more") + meta;
       return g.link
-        ? '<a class="archive-item" href="' + g.link + '" target="_blank" rel="noopener" style="--ar:' + cover[1] + '" aria-label="Open ' + g.title + '">' + inner + "</a>"
+        // outside sites (like the game) open in a new tab; your own case studies open in the same tab
+        ? '<a class="archive-item" href="' + g.link + '"' + (/^https?:/.test(g.link) ? ' target="_blank" rel="noopener"' : "") + ' style="--ar:' + cover[1] + '" aria-label="Open ' + g.title + '">' + inner + "</a>"
         : '<button class="archive-item" type="button" data-group="' + i + '" style="--ar:' + cover[1] + '" aria-label="Open ' + g.title + '">' + inner + "</button>";
     }).join("");
 
