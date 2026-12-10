@@ -617,6 +617,7 @@
   // chips: the mediums shown under the title, like the home cards. link: opens that site instead of the pop up.
   var ARCHIVE = [
     { title: "Don't hurt the Coral", chips: ["Game", "Coding"], more: "Play game", link: "https://mariaromerogodoy.github.io/RomGod-Arcade/neartheocean/index.html", items: [["arcade-5", 1280 / 720, "", "video"]] },
+    { title: "La Virgen poker", chips: ["Screen print"], items: [["pr-poker-1.webp", 1400 / 1818, ""]] },
     { title: "Web Illustration", chips: ["Illustration", "Creative coding"], desc: "A digital, coded illustration made as a mock cover for the WIRED article “Human Design Is Blowing Up. Following It Might Make You Leave Your Spouse.” Built with JavaScript, HTML and CSS, it explores the idea that humans are inherently different. It uses five colors, one for each of the five Human Design types: some figures connect and overlap to show compatibility, while others stay apart to reflect difference and individuality.", items: [
       ["../WiredIllustrationThumbnail", 3294 / 2516, "", "video"],
       ["../WiredIllustrationSingle", 1212 / 1710, "", "video"],
@@ -658,7 +659,6 @@
       ["pr-visa-hand.webp", 1350 / 1800, ""],
       ["pr-visa-wall.webp", 1350 / 1800, ""],
     ]},
-    { title: "La Virgen poker", chips: ["Screen print"], items: [["pr-poker-1.webp", 1400 / 1818, ""]] },
     { title: "Find me a starfish", chips: ["Apparel", "Typography"], items: [["p-starfish.webp", 1400 / 933, ""]] },
     { title: "Lost till found", chips: ["Printmaking"], items: [["pr-lost.webp", 1373 / 2048, ""]] },
     { title: "Inverse", chips: ["Screen print"], desc: "The biggest print I’ve ever made, at 21 × 26 inches. It’s a flower where I inverted the colors of the background and the flower to play around with hierarchy.", items: [
