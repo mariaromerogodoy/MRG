@@ -654,7 +654,6 @@
       ["pr-loteria-11.webp", 576 / 792, "El luchador"],
       ["pr-loteria-12.webp", 576 / 792, "El musico"],
     ]},
-    { title: "Our Digital Best Friends", chips: ["Book design"], items: [["p-cernettes", 1, "", "video"]] },
     { title: "Inverse", chips: ["Screen print"], items: [
       ["pr-visa-hand.webp", 1350 / 1800, ""],
       ["pr-visa-wall.webp", 1350 / 1800, ""],
